@@ -373,10 +373,13 @@ function renderBookDetail(id) {
     const meta = document.createElement('div');
     meta.className = 'detail-meta';
     metaRows.forEach(([k, v]) => {
-      const s = document.createElement('span');
+      const s = document.createElement('div');
+      s.className = 'meta-item';
       const b = document.createElement('b');
       b.textContent = k;
-      s.append(b, document.createTextNode(v));
+      const val = document.createElement('span');
+      val.textContent = v;
+      s.append(b, val);
       meta.appendChild(s);
     });
     body.appendChild(meta);
