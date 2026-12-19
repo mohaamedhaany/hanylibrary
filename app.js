@@ -187,74 +187,86 @@ function renderBooks() {
   const grid = $('#booksGrid');
   grid.textContent = '';
   const frag = document.createDocumentFragment();
-  books.forEach((b) => frag.appendChild(exhibitCard(b)));
+  books.forEach((b, i) => frag.appendChild(pieceCard(b, i)));
   grid.appendChild(frag);
 }
 
-function exhibitCard(book) {
+function pieceCard(book, index) {
   const el = document.createElement('article');
-  el.className = 'exhibit';
+  el.className = 'piece';
+  const no = String(index + 1).padStart(2, '0');
+  const st = STATUS[book.status] || STATUS.wishlist;
 
-  const coverLink = document.createElement('a');
-  coverLink.className = 'exhibit-cover';
-  coverLink.href = '#/book/' + encodeURIComponent(book.id);
-  coverLink.setAttribute('aria-label', 'افتح ' + book.title);
+  const frame = document.createElement('a');
+  frame.className = 'frame';
+  frame.href = '#/book/' + encodeURIComponent(book.id);
+  frame.setAttribute('aria-label', 'افتح ' + book.title);
+  const inner = document.createElement('div');
+  inner.className = 'frame-inner';
   if (book.cover) {
     const img = document.createElement('img');
     img.src = book.cover;
     img.alt = 'غلاف ' + book.title;
     img.loading = 'lazy';
-    coverLink.appendChild(img);
+    inner.appendChild(img);
   }
-  const st = STATUS[book.status] || STATUS.wishlist;
   const badge = document.createElement('span');
-  badge.className = 'exhibit-badge ' + st.cls;
+  badge.className = 'frame-badge';
   badge.textContent = st.label;
-  coverLink.appendChild(badge);
+  inner.appendChild(badge);
+  frame.appendChild(inner);
 
-  const body = document.createElement('div');
-  body.className = 'exhibit-body';
+  const placard = document.createElement('div');
+  placard.className = 'placard';
+
+  const row = document.createElement('div');
+  row.className = 'placard-no';
+  const left = document.createElement('span');
+  left.textContent = 'No. ' + no;
+  const right = document.createElement('i');
+  right.textContent = st.label;
+  row.append(left, right);
+  placard.appendChild(row);
+
   const h = document.createElement('h2');
-  h.className = 'exhibit-title';
+  h.className = 'placard-title';
   h.textContent = book.title;
-  const au = document.createElement('p');
-  au.className = 'exhibit-author';
-  au.textContent = [book.author, book.year].filter(Boolean).join(' · ');
-  body.append(h, au);
+  placard.appendChild(h);
+
+  const meta = document.createElement('p');
+  meta.className = 'placard-meta';
+  meta.textContent = [book.author, book.year].filter(Boolean).join(' · ');
+  placard.appendChild(meta);
 
   const note = document.createElement('p');
   if (book.note) {
-    note.className = 'exhibit-note';
-    const mark = document.createElement('span');
-    mark.className = 'mark';
-    mark.textContent = '❞';
-    note.appendChild(mark);
-    note.appendChild(document.createTextNode(book.note));
+    note.className = 'placard-note';
+    note.textContent = book.note;
   } else {
-    note.className = 'exhibit-note missing';
-    note.textContent = 'لسه مفيش ملاحظة على الكتاب ده.';
+    note.className = 'placard-note missing';
+    note.textContent = 'لسه مفيش تعليق على القطعة دي.';
   }
-  body.appendChild(note);
+  placard.appendChild(note);
 
   if (Array.isArray(book.tags) && book.tags.length) {
     const tags = document.createElement('div');
-    tags.className = 'exhibit-tags';
-    book.tags.slice(0, 4).forEach((t) => {
+    tags.className = 'placard-tags';
+    book.tags.slice(0, 3).forEach((t) => {
       const s = document.createElement('span');
       s.className = 'mini-tag';
       s.textContent = t;
       tags.appendChild(s);
     });
-    body.appendChild(tags);
+    placard.appendChild(tags);
   }
 
   const actions = document.createElement('div');
-  actions.className = 'exhibit-actions';
+  actions.className = 'placard-actions';
   const a1 = document.createElement('a');
   a1.href = '#/book/' + encodeURIComponent(book.id);
   a1.textContent = 'شوف القطعة';
   const a2 = document.createElement('a');
-  a2.href = '#/book/' + encodeURIComponent(book.id) + '?read=1';
+  a2.href = '#/book/' + encodeURIComponent(book.id);
   a2.className = 'primary';
   a2.textContent = 'اقرا';
   a2.addEventListener('click', (e) => {
@@ -263,9 +275,9 @@ function exhibitCard(book) {
     setTimeout(() => openPublicBook(book), 60);
   });
   actions.append(a1, a2);
-  body.appendChild(actions);
+  placard.appendChild(actions);
 
-  el.append(coverLink, body);
+  el.append(frame, placard);
   return el;
 }
 
@@ -277,63 +289,58 @@ function renderBookDetail(id) {
   if (!book) {
     const p = document.createElement('div');
     p.className = 'shelf-empty';
-    p.innerHTML = '<h2>الكتاب مش موجود</h2><p>يمكن اللينك قديم أو الكتاب اتشال من المعرض.</p>';
+    p.innerHTML = '<h2>القطعة مش موجودة</h2><p>يمكن اللينك قديم أو القطعة اتشالت من القاعة.</p>';
     host.appendChild(p);
     return;
   }
-  const wrap = document.createElement('div');
-  wrap.className = 'book-detail';
+  const index = state.books.findIndex((b) => b.id === id);
+  const no = String(index + 1).padStart(2, '0');
+  const st = STATUS[book.status] || STATUS.wishlist;
 
-  const coverCol = document.createElement('div');
-  coverCol.className = 'cover-col';
-  const coverBox = document.createElement('div');
-  coverBox.className = 'big-cover';
+  const wrap = document.createElement('div');
+  wrap.className = 'piece-page';
+
+  const stage = document.createElement('div');
+  stage.className = 'stage';
+  const frame = document.createElement('div');
+  frame.className = 'frame';
+  const inner = document.createElement('div');
+  inner.className = 'frame-inner';
   if (book.cover) {
     const img = document.createElement('img');
     img.src = book.cover;
     img.alt = 'غلاف ' + book.title;
-    coverBox.appendChild(img);
+    inner.appendChild(img);
   }
-  const meta = document.createElement('div');
-  meta.className = 'cover-meta';
-  const rows = [
-    ['الصفحات', arNum(book.pages)],
-    ['المصدر', book.source],
-    ['الترخيص', book.license],
-  ].filter(([, v]) => v);
-  rows.forEach(([k, v]) => {
-    const s = document.createElement('span');
-    s.innerHTML = '';
-    const b = document.createElement('b');
-    b.textContent = k + ': ';
-    s.append(b, document.createTextNode(v));
-    meta.appendChild(s);
-  });
-  coverCol.append(coverBox, meta);
+  frame.appendChild(inner);
+  stage.appendChild(frame);
 
-  const main = document.createElement('div');
+  const body = document.createElement('div');
+  body.className = 'detail-body';
+
+  const eyebrow = document.createElement('p');
+  eyebrow.className = 'detail-eyebrow';
+  eyebrow.textContent = 'قاعة الكتب · القطعة رقم ' + no;
+
   const h1 = document.createElement('h1');
   h1.className = 'detail-title';
   h1.textContent = book.title;
+
   const au = document.createElement('p');
   au.className = 'detail-author';
   au.textContent = [book.author, book.year].filter(Boolean).join(' · ');
-  main.append(h1, au);
 
-  const st = STATUS[book.status] || STATUS.wishlist;
-  const chip = document.createElement('span');
-  chip.className = 'detail-status ' + 'exhibit-badge ' + st.cls;
-  chip.style.position = 'static';
-  chip.textContent = st.label;
-  main.appendChild(chip);
+  const status = document.createElement('span');
+  status.className = 'detail-status';
+  status.textContent = 'حالة القراءة: ' + st.label;
 
   const note = document.createElement('div');
   note.className = 'detail-note';
   const label = document.createElement('span');
   label.className = 'label';
   label.textContent = 'ليه الكتاب ده هنا';
-  note.append(label, document.createTextNode(book.note || 'لسه مفيش ملاحظة مكتوبة على الكتاب ده.'));
-  main.appendChild(note);
+  note.append(label, document.createTextNode(book.note || 'لسه مفيش تعليق مكتوب على القطعة دي.'));
+  body.append(eyebrow, h1, au, status, note);
 
   if (book.quote) {
     const q = document.createElement('blockquote');
@@ -342,7 +349,7 @@ function renderBookDetail(id) {
     const cite = document.createElement('cite');
     cite.textContent = 'من الكتاب';
     q.appendChild(cite);
-    main.appendChild(q);
+    body.appendChild(q);
   }
 
   if (Array.isArray(book.tags) && book.tags.length) {
@@ -354,7 +361,25 @@ function renderBookDetail(id) {
       s.textContent = t;
       tags.appendChild(s);
     });
-    main.appendChild(tags);
+    body.appendChild(tags);
+  }
+
+  const metaRows = [
+    ['الصفحات', arNum(book.pages)],
+    ['المصدر', book.source],
+    ['الترخيص', book.license],
+  ].filter(([, v]) => v);
+  if (metaRows.length) {
+    const meta = document.createElement('div');
+    meta.className = 'detail-meta';
+    metaRows.forEach(([k, v]) => {
+      const s = document.createElement('span');
+      const b = document.createElement('b');
+      b.textContent = k;
+      s.append(b, document.createTextNode(v));
+      meta.appendChild(s);
+    });
+    body.appendChild(meta);
   }
 
   const actions = document.createElement('div');
@@ -372,9 +397,9 @@ function renderBookDetail(id) {
     hint.textContent = `وقفت عند صفحة ${arNum(prog.page)} من ${arNum(book.pages)} — التقدّم محفوظ على جهازك.`;
     actions.appendChild(hint);
   }
-  main.appendChild(actions);
+  body.appendChild(actions);
 
-  wrap.append(coverCol, main);
+  wrap.append(stage, body);
   host.appendChild(wrap);
 }
 
@@ -392,15 +417,19 @@ function renderNovels() {
     const el = document.createElement('article');
     el.className = 'release';
     const cov = document.createElement('div');
-    cov.className = 'release-cover';
+    cov.className = 'frame';
+    const covInner = document.createElement('div');
+    covInner.className = 'frame-inner';
     if (w.cover) {
       const img = document.createElement('img');
       img.src = w.cover;
       img.alt = 'غلاف ' + w.title;
       img.loading = 'lazy';
-      cov.appendChild(img);
+      covInner.appendChild(img);
     }
+    cov.appendChild(covInner);
     const body = document.createElement('div');
+    body.className = 'release-body';
     const kind = document.createElement('p');
     kind.className = 'release-kind';
     kind.textContent = w.kind || 'إصدار';
@@ -439,9 +468,12 @@ function renderQuotes() {
     return;
   }
   empty.hidden = true;
-  state.quotes.forEach((q) => {
+  state.quotes.forEach((q, i) => {
     const card = document.createElement('figure');
     card.className = 'quote-card';
+    const no = document.createElement('div');
+    no.className = 'quote-no';
+    no.textContent = 'No. ' + String(i + 1).padStart(2, '0') + ' · اقتباس';
     const p = document.createElement('blockquote');
     p.className = 'quote-text';
     p.textContent = q.text;
@@ -454,7 +486,7 @@ function renderQuotes() {
     m.className = 'quote-mark';
     m.textContent = 'محمد هاني';
     foot.append(n, m);
-    card.append(p, foot);
+    card.append(no, p, foot);
     grid.appendChild(card);
   });
 }

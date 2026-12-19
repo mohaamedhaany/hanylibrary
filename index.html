@@ -49,18 +49,17 @@
 
     <!-- ============ كتب ============ -->
     <section class="view" id="view-books" hidden>
-      <div class="page-head">
-        <p class="eyebrow">المعرض</p>
-        <h1>كتب وقفت معايا</h1>
-        <p class="lede">كل كتاب هنا معروض كقطعة: الغلاف، سطر واحد عن ليه الكتاب ده هنا، واقتباس منه. اضغط على أي كتاب تقراه كامل في المتصفح، من غير تحميل.</p>
-        <ul class="head-stats" id="bookStats">
-          <li><strong id="statBooks">٠</strong><span>كتاب</span></li>
+      <div class="hall-head">
+        <p class="hall-plate">قاعة أولى · الكتب</p>
+        <h1 class="hall-title">كتب وقفت معايا</h1>
+        <p class="hall-desc">كل كتاب هنا معلّق على الحيطة لوحده: إطار، غلاف، ولوحة صغيرة تحته فيها ليه الكتاب ده هنا. اضغط على أي قطعة تقراها كاملة في المتصفح.</p>
+        <ul class="hall-stats" id="bookStats">
+          <li><strong id="statBooks">٠</strong><span>قطعة معروضة</span></li>
           <li><strong id="statPages">٠</strong><span>صفحة</span></li>
           <li><strong id="statFree">٠</strong><span>ملك عام</span></li>
         </ul>
       </div>
-      <div class="exhibit-grid" id="booksGrid"></div>
-      <p class="view-note">الكتب المعروضة هنا كلها ملك عام (Public Domain)، ومنشورة من Project Gutenberg — تقدر تقراها وتنزّلها براحتك.</p>
+      <div class="pieces" id="booksGrid"></div>
     </section>
 
     <!-- ============ صفحة كتاب ============ -->
@@ -71,10 +70,10 @@
 
     <!-- ============ رواياتي ============ -->
     <section class="view" id="view-novels" hidden>
-      <div class="page-head">
-        <p class="eyebrow">كتاباتي</p>
-        <h1>رواياتي</h1>
-        <p class="lede">اللي كتبته بنفسي، معروض هنا كإصدارات: غلاف، وصف، وتقراه في نفس الصفحة. الرف ده بيكبر مع الوقت.</p>
+      <div class="hall-head">
+        <p class="hall-plate">قاعة تانية · رواياتي</p>
+        <h1 class="hall-title">رواياتي</h1>
+        <p class="hall-desc">اللي كتبته بنفسي، معروض كإصدارات: غلاف في إطار، وصف، وتقراه في نفس الصفحة.</p>
       </div>
       <div class="releases" id="novelsList"></div>
       <div class="shelf-empty" id="novelsEmpty">
@@ -86,10 +85,10 @@
 
     <!-- ============ اقتباسات ============ -->
     <section class="view" id="view-quotes" hidden>
-      <div class="page-head">
-        <p class="eyebrow">من كلامي</p>
-        <h1>اقتباسات</h1>
-        <p class="lede">جُمل قلتها ووقفت معايا. كل واحدة على كارت لوحدها.</p>
+      <div class="hall-head">
+        <p class="hall-plate">قاعة تالتة · اقتباسات</p>
+        <h1 class="hall-title">اقتباسات</h1>
+        <p class="hall-desc">جُمل قلتها ووقفت معايا، كل واحدة معلّقة لوحدها على حيطة الاقتباسات.</p>
       </div>
       <div class="quote-grid" id="quotesGrid"></div>
       <div class="shelf-empty" id="quotesEmpty" hidden>
@@ -101,10 +100,10 @@
 
     <!-- ============ مكتبتي الخاصة ============ -->
     <section class="view" id="view-shelf" hidden>
-      <div class="page-head">
-        <p class="eyebrow">على جهازك انت بس</p>
-        <h1>مكتبتي الخاصة</h1>
-        <p class="lede">ارفع أي PDF من جهازك واقراه هنا. الملفات دي بتتخزن في المتصفح على جهازك بس — مش على السيرفر، ومحدش تاني بيشوفها. لو مسحت بيانات المتصفح بتروح، فاعمل «تصدير» كل فترة.</p>
+      <div class="hall-head">
+        <p class="hall-plate">الرف الخاص · على جهازك انت بس</p>
+        <h1 class="hall-title">مكتبتي الخاصة</h1>
+        <p class="hall-desc">ارفع أي PDF من جهازك واقراه هنا. الملفات دي بتتخزن في المتصفح على جهازك بس — مش على السيرفر، ومحدش تاني بيشوفها. لو مسحت بيانات المتصفح بتروح، فاعمل «تصدير» كل فترة.</p>
         <div class="shelf-actions">
           <button class="btn btn-primary" id="addBtn" type="button">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
