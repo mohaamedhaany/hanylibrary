@@ -1,0 +1,35 @@
+{
+  "updated": "2026-12-20",
+  "books": [
+    {
+      "id": "the-time-machine",
+      "title": "The Time Machine",
+      "author": "H. G. Wells",
+      "year": 1895,
+      "note": "أول كتاب خيال علمي حقيقي، وأقصر واحد تقدر تبدأ بيه. راجل بيبني ماكينة بتاخده ٨٠٠ ألف سنة للقدام، ويرجع يحكي. اللغة هنا مش صعبة زي ما تتوقع من كتاب من ١٨٩٥، والفصل الواحد بيخلص وانت لسه مش واخد بالك.",
+      "quote": "There is no difference between Time and any of the three dimensions of Space except that our consciousness moves along it.",
+      "tags": ["خيال علمي", "إنجليزي", "كلاسيكيات"],
+      "status": "read",
+      "pages": 110,
+      "file": "books/the-time-machine/book.pdf",
+      "cover": "books/the-time-machine/cover.jpg",
+      "source": "Project Gutenberg #35",
+      "license": "Public domain"
+    },
+    {
+      "id": "the-prophet",
+      "title": "The Prophet",
+      "author": "Kahlil Gibran",
+      "year": 1923,
+      "note": "كتاب تقدر تخلصه في قعدة واحدة، بس مش هتقدر تعدّي صفحة من غير ما تقف. جبران بيخلي ناس مدينة تسأل راجل رايح يسيبهم عن الحب والشغل والفرح والموت، ويرد بجُمل قصيرة تحس إنها اتكتبت لك انت.",
+      "quote": "And ever has it been that love knows not its own depth until the hour of separation.",
+      "tags": ["فلسفة", "إنجليزي", "شِعر نثري"],
+      "status": "reading",
+      "pages": 72,
+      "file": "books/the-prophet/book.pdf",
+      "cover": "books/the-prophet/cover.jpg",
+      "source": "Project Gutenberg #58585",
+      "license": "Public domain"
+    }
+  ]
+}

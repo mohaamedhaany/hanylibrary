@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4eee2">
+<title>أرشيفي — كتب، رواياتي، واقتباسات</title>
+<meta name="description" content="أرشيف شخصي لمحمد هاني: كتب قرأها ويقرأها، كتاباته، واقتباسات من كلامه. الكتب المعروضة ملك عام وتُقرأ كاملة في المتصفح.">
+<link rel="canonical" href="https://mohaamedhaany.github.io/hanylibrary/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أرشيفي — محمد هاني">
+<meta property="og:title" content="أرشيفي — كتب، رواياتي، واقتباسات">
+<meta property="og:description" content="كتب قرأها محمد هاني، وكتاباته، واقتباسات من كلامه. الكتب المعروضة ملك عام وتُقرأ كاملة في المتصفح.">
+<meta property="og:url" content="https://mohaamedhaany.github.io/hanylibrary/">
+<meta property="og:image" content="https://mohaamedhaany.github.io/hanylibrary/books/the-time-machine/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f5e'/%3E%3Cpath d='M16 18h13a5 5 0 0 1 5 5v25a4 4 0 0 0-4-4H16z' fill='%23f4eee2'/%3E%3Cpath d='M48 18H35a5 5 0 0 0-5 5v25a4 4 0 0 1 4-4h14z' fill='%23e3d7bd'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <a class="brand" href="#/books">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="36" height="36"><rect width="64" height="64" rx="15" fill="currentColor" opacity=".14"/><path d="M17 18h12.5a4.5 4.5 0 0 1 4.5 4.5V46a3.6 3.6 0 0 0-3.6-3.6H17z" fill="currentColor"/><path d="M47 18H34.5a4.5 4.5 0 0 0-4.5 4.5V46a3.6 3.6 0 0 1 3.6-3.6H47z" fill="currentColor" opacity=".55"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>أرشيفي</strong>
+        <small>محمد هاني</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="أقسام الموقع">
+      <a href="#/books" data-route="books">كتب</a>
+      <a href="#/novels" data-route="novels">رواياتي</a>
+      <a href="#/quotes" data-route="quotes">اقتباسات</a>
+      <a href="#/shelf" data-route="shelf" class="nav-shelf">مكتبتي</a>
+    </nav>
+
+    <button class="icon-btn" id="themeBtn" type="button" title="تبديل الوضع الليلي" aria-label="تبديل الوضع الليلي">
+      <svg class="ico-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      <svg class="ico-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ كتب ============ -->
+    <section class="view" id="view-books" hidden>
+      <div class="page-head">
+        <p class="eyebrow">المعرض</p>
+        <h1>كتب وقفت معايا</h1>
+        <p class="lede">كل كتاب هنا معروض كقطعة: الغلاف، سطر واحد عن ليه الكتاب ده هنا، واقتباس منه. اضغط على أي كتاب تقراه كامل في المتصفح، من غير تحميل.</p>
+        <ul class="head-stats" id="bookStats">
+          <li><strong id="statBooks">٠</strong><span>كتاب</span></li>
+          <li><strong id="statPages">٠</strong><span>صفحة</span></li>
+          <li><strong id="statFree">٠</strong><span>ملك عام</span></li>
+        </ul>
+      </div>
+      <div class="exhibit-grid" id="booksGrid"></div>
+      <p class="view-note">الكتب المعروضة هنا كلها ملك عام (Public Domain)، ومنشورة من Project Gutenberg — تقدر تقراها وتنزّلها براحتك.</p>
+    </section>
+
+    <!-- ============ صفحة كتاب ============ -->
+    <section class="view" id="view-book" hidden>
+      <a class="back" href="#/books" id="backToBooks">→ رجوع للمعرض</a>
+      <div id="bookDetail"></div>
+    </section>
+
+    <!-- ============ رواياتي ============ -->
+    <section class="view" id="view-novels" hidden>
+      <div class="page-head">
+        <p class="eyebrow">كتاباتي</p>
+        <h1>رواياتي</h1>
+        <p class="lede">اللي كتبته بنفسي، معروض هنا كإصدارات: غلاف، وصف، وتقراه في نفس الصفحة. الرف ده بيكبر مع الوقت.</p>
+      </div>
+      <div class="releases" id="novelsList"></div>
+      <div class="shelf-empty" id="novelsEmpty">
+        <div class="orn" aria-hidden="true">❧</div>
+        <h2>الرف ده لسه مستني أول إصدار</h2>
+        <p>الرف جاهز: غلاف، اسم، وصف، وتقرا الكتاب كامل في المتصفح. أول ما أول رواية تنزل، هتلاقيها هنا.</p>
+      </div>
+    </section>
+
+    <!-- ============ اقتباسات ============ -->
+    <section class="view" id="view-quotes" hidden>
+      <div class="page-head">
+        <p class="eyebrow">من كلامي</p>
+        <h1>اقتباسات</h1>
+        <p class="lede">جُمل قلتها ووقفت معايا. كل واحدة على كارت لوحدها.</p>
+      </div>
+      <div class="quote-grid" id="quotesGrid"></div>
+      <div class="shelf-empty" id="quotesEmpty" hidden>
+        <div class="orn" aria-hidden="true">❝</div>
+        <h2>مفيش اقتباسات لسه</h2>
+        <p>أول اقتباس يتحفظ، هيظهر هنا كارت كبير لوحده.</p>
+      </div>
+    </section>
+
+    <!-- ============ مكتبتي الخاصة ============ -->
+    <section class="view" id="view-shelf" hidden>
+      <div class="page-head">
+        <p class="eyebrow">على جهازك انت بس</p>
+        <h1>مكتبتي الخاصة</h1>
+        <p class="lede">ارفع أي PDF من جهازك واقراه هنا. الملفات دي بتتخزن في المتصفح على جهازك بس — مش على السيرفر، ومحدش تاني بيشوفها. لو مسحت بيانات المتصفح بتروح، فاعمل «تصدير» كل فترة.</p>
+        <div class="shelf-actions">
+          <button class="btn btn-primary" id="addBtn" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+            إضافة كتاب
+          </button>
+          <button class="btn" id="exportBtn" type="button" title="حفظ نسخة من مكتبتك في ملف واحد">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            تصدير
+          </button>
+          <button class="btn" id="importBtn" type="button" title="استرجاع مكتبة من ملف تصدير">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 15V3m0 0 4 4m-4-4L8 7M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            استيراد
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar" aria-label="بحث وفلترة">
+        <div class="search">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="searchInput" type="search" placeholder="دوّر بالعنوان أو المؤلف أو التاج…" autocomplete="off" aria-label="بحث في مكتبتك">
+          <button class="search-clear" id="searchClear" type="button" hidden aria-label="مسح البحث">×</button>
+        </div>
+        <div class="chips" id="statusChips" role="group" aria-label="فلترة بحالة القراءة">
+          <button class="chip is-active" data-status="all" type="button">الكل <span class="chip-n" data-count="all">٠</span></button>
+          <button class="chip" data-status="reading" type="button">بقرأه <span class="chip-n" data-count="reading">٠</span></button>
+          <button class="chip" data-status="read" type="button">قرأته <span class="chip-n" data-count="read">٠</span></button>
+          <button class="chip" data-status="wishlist" type="button">عايزه <span class="chip-n" data-count="wishlist">٠</span></button>
+        </div>
+        <label class="sort">
+          <span>ترتيب</span>
+          <select id="sortSelect">
+            <option value="recent">آخر قراءة</option>
+            <option value="added">أحدث إضافة</option>
+            <option value="title">العنوان</option>
+            <option value="pages">الأكثر صفحات</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="tags-bar" id="tagsBar" hidden>
+        <span class="tags-label">تاجات:</span>
+        <div class="tags-scroll" id="tagsRow"></div>
+      </div>
+
+      <div class="grid" id="grid" aria-live="polite"></div>
+
+      <section class="empty" id="emptyState">
+        <div class="empty-art" aria-hidden="true">
+          <svg viewBox="0 0 220 160" width="220" height="160">
+            <rect x="30" y="34" width="72" height="98" rx="8" fill="currentColor" opacity=".12"/>
+            <rect x="40" y="24" width="72" height="98" rx="8" fill="currentColor" opacity=".2"/>
+            <rect x="52" y="14" width="72" height="98" rx="8" fill="currentColor" opacity=".32"/>
+            <path d="M64 40h48M64 54h38M64 68h44" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+            <rect x="132" y="52" width="58" height="80" rx="8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 6" opacity=".55"/>
+            <path d="M161 78v22M150 89h22" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+          </svg>
+        </div>
+        <h2>مكتبتك الخاصة فاضية</h2>
+        <p>اسحب ملف PDF هنا وارميه، أو اختار ملف من جهازك. الكتاب بيتضاف في ثانية، وأول صفحة بتتحول لغلاف لوحده.</p>
+        <div class="empty-actions">
+          <button class="btn btn-primary btn-lg" id="addBtn2" type="button">اختار ملف PDF</button>
+          <span class="empty-hint">أو اسحب الملفات وأفلتها في أي حتة في الصفحة</span>
+        </div>
+        <ol class="steps">
+          <li><span>١</span> ارفع الكتاب</li>
+          <li><span>٢</span> حطّه في تاج وحالة</li>
+          <li><span>٣</span> افتحه واقرا من المكان اللي وقفت فيه</li>
+        </ol>
+      </section>
+
+      <section class="no-results" id="noResults" hidden>
+        <h2>مفيش كتاب بالشكل ده</h2>
+        <p>جرّب كلمة تانية، أو شيل الفلاتر.</p>
+        <button class="btn" id="resetFilters" type="button">شيل كل الفلاتر</button>
+      </section>
+
+      <p class="storage" id="storageInfo"></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-main">الكتب المعروضة في قسم «كتب» ملك عام (Public Domain) ومنشورة من Project Gutenberg. النصوص والملاحظات والباقي بتاع صاحب الموقع.</p>
+    <p>مبني بـ PDF.js، ومن غير سيرفر: مفيش حسابات ومفيش تتبّع.</p>
+  </footer>
+</div>
+
+<div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+  <div class="drop-card">
+    <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M12 16V4m0 0 4.5 4.5M12 4 7.5 8.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    <strong>سيب الملف هنا</strong>
+    <span>PDF بس · هيتحفظ على جهازك</span>
+  </div>
+</div>
+
+<!-- Reader -->
+<div class="reader" id="reader" hidden aria-label="قارئ الكتب">
+  <header class="reader-bar">
+    <button class="icon-btn r-close" id="rClose" type="button" aria-label="رجوع">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    </button>
+    <div class="reader-title">
+      <strong id="rTitle">—</strong>
+      <span id="rAuthor"></span>
+    </div>
+    <div class="reader-tools">
+      <div class="seg" id="rThemes" role="group" aria-label="وضع القراءة">
+        <button type="button" data-rtheme="day" class="is-active">نهاري</button>
+        <button type="button" data-rtheme="sepia">سيبيا</button>
+        <button type="button" data-rtheme="night">ليلي</button>
+      </div>
+      <div class="zoom">
+        <button class="icon-btn" id="rZoomOut" type="button" aria-label="تصغير">−</button>
+        <span id="rZoomVal">100٪</span>
+        <button class="icon-btn" id="rZoomIn" type="button" aria-label="تكبير">+</button>
+        <button class="btn btn-sm" id="rFit" type="button">عرض الصفحة</button>
+      </div>
+      <button class="icon-btn" id="rFull" type="button" aria-label="ملء الشاشة" title="ملء الشاشة (F)">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+      </button>
+      <button class="icon-btn" id="rEdit" type="button" aria-label="تعديل بيانات الكتاب" title="تعديل">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20h4l10-10a2.8 2.8 0 0 0-4-4L4 16z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="reader-stage" id="rStage">
+    <canvas id="rCanvas"></canvas>
+    <div class="reader-loading" id="rLoading"><span class="spinner"></span> بيفتح…</div>
+    <div class="reader-nav">
+      <button class="nav-btn prev" id="rPrev" type="button" aria-label="الصفحة السابقة">›</button>
+      <button class="nav-btn next" id="rNext" type="button" aria-label="الصفحة التالية">‹</button>
+    </div>
+  </div>
+
+  <footer class="reader-foot">
+    <div class="pagebox">
+      <input id="rPageInput" type="number" min="1" value="1" inputmode="numeric" aria-label="رقم الصفحة">
+      <span>من <b id="rPages">—</b></span>
+    </div>
+    <input type="range" id="rSlider" min="1" max="1" value="1" aria-label="التقدم في الكتاب">
+    <span class="r-progress" id="rProgressTxt">٠٪</span>
+  </footer>
+</div>
+
+<!-- Edit modal (private shelf only) -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">تعديل الكتاب</h2>
+    <form id="editForm">
+      <label class="field">
+        <span>العنوان</span>
+        <input id="fTitle" type="text" required maxlength="140">
+      </label>
+      <label class="field">
+        <span>المؤلف</span>
+        <input id="fAuthor" type="text" maxlength="100" placeholder="اختياري">
+      </label>
+      <label class="field">
+        <span>ملاحظتك على الكتاب <small>(السطر اللي هيظهر على الكارت)</small></span>
+        <textarea id="fNote" rows="2" maxlength="400" placeholder="مثال: الكتاب ده علّمني أصبر على الكود…"></textarea>
+      </label>
+      <label class="field">
+        <span>اقتباس عجبك <small>(اختياري)</small></span>
+        <textarea id="fQuote" rows="2" maxlength="400" placeholder="جملة من الكتاب واقفة معاك"></textarea>
+      </label>
+      <label class="field">
+        <span>التاجات <small>(افصل بينهم بفاصلة)</small></span>
+        <input id="fTags" type="text" maxlength="200" placeholder="مثال: إنجليزي، برمجة، خيال">
+      </label>
+      <fieldset class="field">
+        <legend>حالة القراءة</legend>
+        <div class="seg seg-status" id="fStatus">
+          <button type="button" data-status="reading">بقرأه</button>
+          <button type="button" data-status="read">قرأته</button>
+          <button type="button" data-status="wishlist">عايزه</button>
+        </div>
+      </fieldset>
+      <div class="modal-actions">
+        <button class="btn" type="button" id="deleteBook">حذف الكتاب</button>
+        <div class="spacer"></div>
+        <button class="btn" type="button" id="cancelEdit">إلغاء</button>
+        <button class="btn btn-primary" type="submit">حفظ</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<input type="file" id="fileInput" accept="application/pdf,.pdf" multiple hidden>
+<input type="file" id="importInput" accept="application/json,.json" hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>
