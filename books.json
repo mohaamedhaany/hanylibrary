@@ -8,7 +8,11 @@
       "year": 1895,
       "note": "أول كتاب خيال علمي حقيقي، وأقصر واحد تقدر تبدأ بيه. راجل بيبني ماكينة بتاخده ٨٠٠ ألف سنة للقدام، ويرجع يحكي. اللغة هنا مش صعبة زي ما تتوقع من كتاب من ١٨٩٥، والفصل الواحد بيخلص وانت لسه مش واخد بالك.",
       "quote": "There is no difference between Time and any of the three dimensions of Space except that our consciousness moves along it.",
-      "tags": ["خيال علمي", "إنجليزي", "كلاسيكيات"],
+      "tags": [
+        "خيال علمي",
+        "إنجليزي",
+        "كلاسيكيات"
+      ],
       "status": "read",
       "pages": 110,
       "file": "books/the-time-machine/book.pdf",
@@ -23,12 +27,35 @@
       "year": 1923,
       "note": "كتاب تقدر تخلصه في قعدة واحدة، بس مش هتقدر تعدّي صفحة من غير ما تقف. جبران بيخلي ناس مدينة تسأل راجل رايح يسيبهم عن الحب والشغل والفرح والموت، ويرد بجُمل قصيرة تحس إنها اتكتبت لك انت.",
       "quote": "And ever has it been that love knows not its own depth until the hour of separation.",
-      "tags": ["فلسفة", "إنجليزي", "شِعر نثري"],
+      "tags": [
+        "فلسفة",
+        "إنجليزي",
+        "شِعر نثري"
+      ],
       "status": "reading",
       "pages": 72,
       "file": "books/the-prophet/book.pdf",
       "cover": "books/the-prophet/cover.jpg",
       "source": "Project Gutenberg #58585",
+      "license": "Public domain"
+    },
+    {
+      "id": "outdoor-pastimes",
+      "title": "Outdoor Pastimes of an American Hunter",
+      "author": "Theodore Roosevelt",
+      "year": 1905,
+      "note": "",
+      "quote": "",
+      "tags": [
+        "رحلات",
+        "صيد",
+        "تاريخ أمريكي"
+      ],
+      "status": "wishlist",
+      "pages": 386,
+      "file": "books/outdoor-pastimes/book.pdf",
+      "cover": "books/outdoor-pastimes/cover.jpg",
+      "source": "Standard Ebooks",
       "license": "Public domain"
     }
   ]

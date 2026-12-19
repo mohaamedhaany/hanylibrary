@@ -7,6 +7,7 @@ const PDF_OPTS = {
   cMapUrl: VENDOR + 'cmaps/',
   cMapPacked: true,
   standardFontDataUrl: VENDOR + 'standard_fonts/',
+  disableFontFace: true,
 };
 
 /* ---------- helpers ---------- */
@@ -132,7 +133,7 @@ async function loadPublic() {
     fetchJson('writings.json', { writings: [] }),
     fetchJson('quotes.json', { quotes: [] }),
   ]);
-  state.books = Array.isArray(b.books) ? b.books : [];
+  state.books = (Array.isArray(b.books) ? b.books : []).map((x) => ({ ...x, _public: true }));
   state.writings = Array.isArray(w.writings) ? w.writings : [];
   state.quotes = Array.isArray(q.quotes) ? q.quotes : [];
   state.loaded.public = true;
@@ -238,15 +239,12 @@ function pieceCard(book, index) {
   meta.textContent = [book.author, book.year].filter(Boolean).join(' · ');
   placard.appendChild(meta);
 
-  const note = document.createElement('p');
   if (book.note) {
+    const note = document.createElement('p');
     note.className = 'placard-note';
     note.textContent = book.note;
-  } else {
-    note.className = 'placard-note missing';
-    note.textContent = 'لسه مفيش تعليق على القطعة دي.';
+    placard.appendChild(note);
   }
-  placard.appendChild(note);
 
   if (Array.isArray(book.tags) && book.tags.length) {
     const tags = document.createElement('div');
@@ -334,13 +332,16 @@ function renderBookDetail(id) {
   status.className = 'detail-status';
   status.textContent = 'حالة القراءة: ' + st.label;
 
-  const note = document.createElement('div');
-  note.className = 'detail-note';
-  const label = document.createElement('span');
-  label.className = 'label';
-  label.textContent = 'ليه الكتاب ده هنا';
-  note.append(label, document.createTextNode(book.note || 'لسه مفيش تعليق مكتوب على القطعة دي.'));
-  body.append(eyebrow, h1, au, status, note);
+  body.append(eyebrow, h1, au, status);
+  if (book.note || !book._public) {
+    const note = document.createElement('div');
+    note.className = 'detail-note';
+    const label = document.createElement('span');
+    label.className = 'label';
+    label.textContent = 'ليه الكتاب ده هنا';
+    note.append(label, document.createTextNode(book.note || 'لسه مفيش تعليق مكتوب على القطعة دي.'));
+    body.appendChild(note);
+  }
 
   if (book.quote) {
     const q = document.createElement('blockquote');
