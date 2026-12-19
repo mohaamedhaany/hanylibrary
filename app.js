@@ -180,6 +180,7 @@ function route() {
 }
 
 /* ---------- books gallery ---------- */
+const CATEGORY_ORDER = ['أدب بوليسي', 'خيال علمي', 'فلسفة', 'رحلات'];
 function renderBooks() {
   const books = state.books;
   $('#statBooks').textContent = arNum(books.length);
@@ -188,14 +189,46 @@ function renderBooks() {
   const grid = $('#booksGrid');
   grid.textContent = '';
   const frag = document.createDocumentFragment();
-  books.forEach((b, i) => frag.appendChild(pieceCard(b, i)));
+  const groups = new Map();
+  books.forEach((b) => {
+    const key = b.category || 'قطع متفرقة';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(b);
+  });
+  const order = [...groups.keys()].sort((a, b) => {
+    const ia = CATEGORY_ORDER.indexOf(a);
+    const ib = CATEGORY_ORDER.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+  order.forEach((cat) => {
+    const list = groups.get(cat).slice().sort((a, b) => (a.no || 0) - (b.no || 0));
+    const group = document.createElement('section');
+    group.className = 'cat-group';
+    group.dataset.category = cat;
+    const head = document.createElement('div');
+    head.className = 'cat-head';
+    const name = document.createElement('h2');
+    name.className = 'cat-name';
+    name.textContent = cat;
+    const count = document.createElement('span');
+    count.className = 'cat-count';
+    count.textContent = arNum(list.length) + (list.length === 1 ? ' قطعة' : ' قطع');
+    const line = document.createElement('span');
+    line.className = 'cat-line';
+    head.append(name, count, line);
+    const row = document.createElement('div');
+    row.className = 'pieces';
+    list.forEach((b) => row.appendChild(pieceCard(b)));
+    group.append(head, row);
+    frag.appendChild(group);
+  });
   grid.appendChild(frag);
 }
 
-function pieceCard(book, index) {
+function pieceCard(book) {
   const el = document.createElement('article');
   el.className = 'piece';
-  const no = String(index + 1).padStart(2, '0');
+  const no = String(book.no || 0).padStart(2, '0');
   const st = STATUS[book.status] || STATUS.wishlist;
 
   const frame = document.createElement('a');
@@ -291,8 +324,7 @@ function renderBookDetail(id) {
     host.appendChild(p);
     return;
   }
-  const index = state.books.findIndex((b) => b.id === id);
-  const no = String(index + 1).padStart(2, '0');
+  const no = String(book.no || 0).padStart(2, '0');
   const st = STATUS[book.status] || STATUS.wishlist;
 
   const wrap = document.createElement('div');
@@ -318,7 +350,7 @@ function renderBookDetail(id) {
 
   const eyebrow = document.createElement('p');
   eyebrow.className = 'detail-eyebrow';
-  eyebrow.textContent = 'قاعة الكتب · القطعة رقم ' + no;
+  eyebrow.textContent = 'قاعة الكتب · ' + (book.category ? book.category + ' · ' : '') + 'القطعة رقم ' + no;
 
   const h1 = document.createElement('h1');
   h1.className = 'detail-title';

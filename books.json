@@ -18,7 +18,9 @@
       "file": "books/the-time-machine/book.pdf",
       "cover": "books/the-time-machine/cover.jpg",
       "source": "Project Gutenberg #35",
-      "license": "Public domain"
+      "license": "Public domain",
+      "category": "خيال علمي",
+      "no": 1
     },
     {
       "id": "the-prophet",
@@ -37,7 +39,9 @@
       "file": "books/the-prophet/book.pdf",
       "cover": "books/the-prophet/cover.jpg",
       "source": "Project Gutenberg #58585",
-      "license": "Public domain"
+      "license": "Public domain",
+      "category": "فلسفة",
+      "no": 2
     },
     {
       "id": "outdoor-pastimes",
@@ -56,6 +60,113 @@
       "file": "books/outdoor-pastimes/book.pdf",
       "cover": "books/outdoor-pastimes/cover.jpg",
       "source": "Standard Ebooks",
+      "license": "Public domain",
+      "category": "رحلات",
+      "no": 3
+    },
+    {
+      "id": "study-in-scarlet",
+      "title": "A Study in Scarlet",
+      "author": "Arthur Conan Doyle",
+      "year": 1887,
+      "category": "أدب بوليسي",
+      "no": 4,
+      "note": "",
+      "quote": "",
+      "tags": [
+        "شيرلوك هولمز",
+        "رواية",
+        "إنجليزي"
+      ],
+      "status": "wishlist",
+      "pages": 71,
+      "file": "books/study-in-scarlet/book.pdf",
+      "cover": "books/study-in-scarlet/cover.jpg",
+      "source": "Project Gutenberg #244",
+      "license": "Public domain"
+    },
+    {
+      "id": "adventures-of-sherlock-holmes",
+      "title": "The Adventures of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "year": 1892,
+      "category": "أدب بوليسي",
+      "no": 5,
+      "note": "",
+      "quote": "",
+      "tags": [
+        "شيرلوك هولمز",
+        "قصص قصيرة",
+        "إنجليزي"
+      ],
+      "status": "wishlist",
+      "pages": 145,
+      "file": "books/adventures-of-sherlock-holmes/book.pdf",
+      "cover": "books/adventures-of-sherlock-holmes/cover.jpg",
+      "source": "Project Gutenberg #1661",
+      "license": "Public domain"
+    },
+    {
+      "id": "memoirs-of-sherlock-holmes",
+      "title": "The Memoirs of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "year": 1894,
+      "category": "أدب بوليسي",
+      "no": 6,
+      "note": "",
+      "quote": "",
+      "tags": [
+        "شيرلوك هولمز",
+        "قصص قصيرة",
+        "إنجليزي"
+      ],
+      "status": "wishlist",
+      "pages": 135,
+      "file": "books/memoirs-of-sherlock-holmes/book.pdf",
+      "cover": "books/memoirs-of-sherlock-holmes/cover.jpg",
+      "source": "Project Gutenberg #834",
+      "license": "Public domain"
+    },
+    {
+      "id": "hound-of-the-baskervilles",
+      "title": "The Hound of the Baskervilles",
+      "author": "Arthur Conan Doyle",
+      "year": 1902,
+      "category": "أدب بوليسي",
+      "no": 7,
+      "note": "",
+      "quote": "",
+      "tags": [
+        "شيرلوك هولمز",
+        "رواية",
+        "إنجليزي"
+      ],
+      "status": "wishlist",
+      "pages": 94,
+      "file": "books/hound-of-the-baskervilles/book.pdf",
+      "cover": "books/hound-of-the-baskervilles/cover.jpg",
+      "source": "Project Gutenberg #2852",
+      "license": "Public domain"
+    },
+    {
+      "id": "return-of-sherlock-holmes",
+      "title": "The Return of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "year": 1905,
+      "category": "أدب بوليسي",
+      "no": 8,
+      "note": "",
+      "quote": "",
+      "tags": [
+        "شيرلوك هولمز",
+        "قصص قصيرة",
+        "إنجليزي"
+      ],
+      "status": "wishlist",
+      "pages": 158,
+      "file": "books/return-of-sherlock-holmes/book.pdf",
+      "cover": "books/return-of-sherlock-holmes/cover.jpg",
+      "source": "Project Gutenberg #108",
       "license": "Public domain"
     }
   ]
