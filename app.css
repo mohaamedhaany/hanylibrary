@@ -213,6 +213,9 @@ html[data-theme="night"] .detail-note{color:#cbbc9c}
 .detail-quote cite{display:block;font-family:var(--font);font-size:12px;font-style:normal;color:var(--ink-faint);margin-top:12px;letter-spacing:.5px}
 .detail-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:26px}
 .detail-tags .mini-tag{font-size:12px;padding:3px 10px}
+.meta-link{color:var(--accent-ink);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:1px}
+.meta-link:hover{color:var(--accent)}
+.detail-license-note{font-size:12.5px;color:var(--ink-faint);margin:14px 0 0}
 .detail-meta{display:flex;flex-wrap:wrap;font-size:14.5px;color:var(--ink);margin:0 0 28px;padding-top:20px;border-top:1px solid var(--line);row-gap:16px}
 .detail-meta .meta-item{min-width:140px;unicode-bidi:plaintext;line-height:1.55;padding-inline-end:32px;margin-inline-end:32px;border-inline-end:1px solid var(--line)}
 .detail-meta .meta-item:last-child{border-inline-end:0;padding-inline-end:0;margin-inline-end:0}

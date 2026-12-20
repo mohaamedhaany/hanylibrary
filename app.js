@@ -410,12 +410,29 @@ function renderBookDetail(id) {
       s.className = 'meta-item';
       const b = document.createElement('b');
       b.textContent = k;
-      const val = document.createElement('span');
-      val.textContent = v;
+      let val;
+      if (k === 'المصدر' && book.sourceUrl) {
+        val = document.createElement('a');
+        val.className = 'meta-link';
+        val.href = book.sourceUrl;
+        val.target = '_blank';
+        val.rel = 'noopener noreferrer';
+        val.textContent = v;
+      } else {
+        val = document.createElement('span');
+        val.textContent = v;
+      }
       s.append(b, val);
       meta.appendChild(s);
     });
     body.appendChild(meta);
+  }
+
+  if (book.licenseNote) {
+    const ln = document.createElement('p');
+    ln.className = 'detail-license-note';
+    ln.textContent = book.licenseNote;
+    body.appendChild(ln);
   }
 
   const actions = document.createElement('div');

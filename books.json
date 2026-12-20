@@ -20,7 +20,9 @@
       "source": "Project Gutenberg #35",
       "license": "Public domain",
       "category": "خيال علمي",
-      "no": 1
+      "no": 1,
+      "sourceUrl": "https://www.gutenberg.org/ebooks/35",
+      "licenseNote": "نص ترخيص Project Gutenberg الكامل في آخر الكتاب."
     },
     {
       "id": "the-prophet",
@@ -41,7 +43,9 @@
       "source": "Project Gutenberg #58585",
       "license": "Public domain",
       "category": "فلسفة",
-      "no": 2
+      "no": 2,
+      "sourceUrl": "https://www.gutenberg.org/ebooks/58585",
+      "licenseNote": "نص ترخيص Project Gutenberg الكامل في آخر الكتاب."
     },
     {
       "id": "outdoor-pastimes",
@@ -62,7 +66,8 @@
       "source": "Standard Ebooks",
       "license": "Public domain",
       "category": "رحلات",
-      "no": 3
+      "no": 3,
+      "sourceUrl": "https://standardebooks.org/ebooks/theodore-roosevelt/outdoor-pastimes-of-an-american-hunter"
     },
     {
       "id": "study-in-scarlet",
@@ -79,11 +84,13 @@
         "إنجليزي"
       ],
       "status": "wishlist",
-      "pages": 65,
+      "pages": 69,
       "file": "books/study-in-scarlet/book.pdf",
       "cover": "books/study-in-scarlet/cover.jpg",
       "source": "Project Gutenberg #244",
-      "license": "Public domain"
+      "license": "Public domain",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/244",
+      "licenseNote": "نص ترخيص Project Gutenberg الكامل في آخر الكتاب."
     },
     {
       "id": "adventures-of-sherlock-holmes",
@@ -100,11 +107,13 @@
         "إنجليزي"
       ],
       "status": "wishlist",
-      "pages": 140,
+      "pages": 144,
       "file": "books/adventures-of-sherlock-holmes/book.pdf",
       "cover": "books/adventures-of-sherlock-holmes/cover.jpg",
       "source": "Project Gutenberg #1661",
-      "license": "Public domain"
+      "license": "Public domain",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/1661",
+      "licenseNote": "نص ترخيص Project Gutenberg الكامل في آخر الكتاب."
     },
     {
       "id": "memoirs-of-sherlock-holmes",
@@ -121,11 +130,13 @@
         "إنجليزي"
       ],
       "status": "wishlist",
-      "pages": 128,
+      "pages": 132,
       "file": "books/memoirs-of-sherlock-holmes/book.pdf",
       "cover": "books/memoirs-of-sherlock-holmes/cover.jpg",
       "source": "Project Gutenberg #834",
-      "license": "Public domain"
+      "license": "Public domain",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/834",
+      "licenseNote": "نص ترخيص Project Gutenberg الكامل في آخر الكتاب."
     },
     {
       "id": "hound-of-the-baskervilles",
@@ -142,11 +153,13 @@
         "إنجليزي"
       ],
       "status": "wishlist",
-      "pages": 88,
+      "pages": 92,
       "file": "books/hound-of-the-baskervilles/book.pdf",
       "cover": "books/hound-of-the-baskervilles/cover.jpg",
       "source": "Project Gutenberg #2852",
-      "license": "Public domain"
+      "license": "Public domain",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/2852",
+      "licenseNote": "نص ترخيص Project Gutenberg الكامل في آخر الكتاب."
     },
     {
       "id": "return-of-sherlock-holmes",
@@ -163,11 +176,13 @@
         "إنجليزي"
       ],
       "status": "wishlist",
-      "pages": 152,
+      "pages": 156,
       "file": "books/return-of-sherlock-holmes/book.pdf",
       "cover": "books/return-of-sherlock-holmes/cover.jpg",
       "source": "Project Gutenberg #108",
-      "license": "Public domain"
+      "license": "Public domain",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/108",
+      "licenseNote": "نص ترخيص Project Gutenberg الكامل في آخر الكتاب."
     }
   ]
 }
